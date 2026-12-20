@@ -1,0 +1,68 @@
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #030711cc;
+    backdrop-filter: blur(5px);
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    width: 340px;
+    padding: 25px;
+    text-align: center;
+    background: #101e32;
+    border: 1px solid #24516b;
+    border-radius: 12px;
+}
+
+.modal-icon {
+    color: var(--cyan);
+    font-size: 35px;
+    margin-bottom: 13px;
+}
+
+.modal h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.modal p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.reject-btn {
+    background: #263347;
+    color: var(--text);
+}
+
+.accept-btn {
+    background: var(--cyan);
+    color: #04121c;
+}
+
+

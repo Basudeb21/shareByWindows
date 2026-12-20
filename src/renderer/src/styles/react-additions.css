@@ -1,0 +1,285 @@
+/* Additions needed by the React components (the rest is the original design). */
+
+#root {
+    height: 100vh;
+}
+
+/* Icon alignment inside text buttons */
+.nav-btn,
+.browse-btn,
+.refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.selection-toggle,
+.selection-remove,
+.selection-remove-file,
+.folder-expand,
+.window-btn {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+}
+
+.selection-folder-icon,
+.folder-tree-icon,
+.section-icon,
+.folder-icon,
+.upload-icon,
+.empty-icon,
+.modal-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-icon,
+.empty-icon,
+.modal-icon {
+    width: 100%;
+}
+
+.transfer-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.search-box {
+    align-items: center;
+}
+
+/* Default avatar colour (platform variants .purple/.green/.orange exist) */
+.device-avatar {
+    color: var(--cyan);
+    background: #0f3345;
+}
+
+.device-avatar.orange {
+    color: #fdba74;
+    background: #4a2b12;
+}
+
+.device-avatar.green {
+    color: #86efac;
+    background: #14391f;
+}
+
+.device-info p {
+    text-transform: none;
+}
+
+.modal-meta {
+    margin-top: 2px;
+    font-size: 10px;
+}
+
+.modal-actions button:disabled,
+.refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.window-btn:hover {
+    filter: brightness(1.15);
+}
+
+.connection-dot,
+.network-status,
+.network-ip {
+    -webkit-app-region: no-drag;
+}
+
+/* Single-column views (History / Transfers) */
+.single-view {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+}
+
+.single-view .share-card {
+    flex: 1;
+}
+
+/* Spinner */
+.spin {
+    animation: shareby-spin 0.9s linear infinite;
+}
+
+@keyframes shareby-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Toasts (replace alert()) */
+.toast-stack {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 340px;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text);
+    background: #0d1627;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #00000066;
+}
+
+.toast.success {
+    border-left-color: var(--green);
+}
+
+.toast.error {
+    border-left-color: #f87171;
+}
+
+.toast button {
+    display: grid;
+    place-items: center;
+    padding: 2px;
+    background: transparent;
+    color: var(--muted);
+}
+
+/* Give the selection list room once something is selected */
+.middle-panel:has(.drop-card.has-selection) {
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.drop-card.has-selection .drop-zone {
+    flex: 0 0 auto;
+    min-height: 0;
+    gap: 6px;
+}
+
+.drop-card.has-selection .drop-zone p,
+.drop-card.has-selection .drop-zone .or-text {
+    display: none;
+}
+
+.drop-card.has-selection .upload-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.drop-card.has-selection .selected-files {
+    max-height: none;
+}
+
+/* Rows in the scrolling list must keep their natural height */
+.selection-list > * {
+    flex-shrink: 0;
+}
+
+/* "Add folder to Share Files" button on tree rows */
+.folder-share {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    padding: 0;
+    background: transparent;
+    color: var(--cyan);
+    border-radius: 5px;
+    opacity: 0;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.folder-tree-row:hover .folder-share,
+.folder-tree-row.selected .folder-share,
+.folder-share:focus-visible,
+.folder-share:disabled {
+    opacity: 1;
+}
+
+.folder-share:hover {
+    background: #174055;
+}
+
+/* ---------- Send bar ---------- */
+
+.send-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.send-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #0e5267;
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.send-btn:hover:not(:disabled) {
+    background: #14647d;
+    box-shadow: 0 0 12px #22d3ee33;
+}
+
+.send-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.send-target {
+    max-width: 45%;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--panel-light);
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* ---------- Transfer cancel ---------- */
+
+.transfer-percent {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transfer-cancel {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.transfer-cancel:hover {
+    background: #3a1d28;
+    color: #f87171;
+}

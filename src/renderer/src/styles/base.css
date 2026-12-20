@@ -1,0 +1,40 @@
+:root {
+    --background: #080d18;
+    --panel: #0d1627;
+    --panel-light: #111f32;
+    --border: #1d3047;
+    --cyan: #22d3ee;
+    --text: #e2e8f0;
+    --muted: #8293aa;
+    --green: #22c55e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', system-ui, 'Segoe UI', Ubuntu, Roboto, sans-serif;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.app-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 50% 0%, #10233b 0%, transparent 55%),
+        var(--background);
+}
+
+

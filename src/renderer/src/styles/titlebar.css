@@ -1,0 +1,83 @@
+/* TITLE BAR */
+
+.titlebar {
+    height: 52px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: #09111f;
+    border-bottom: 1px solid var(--border);
+    -webkit-app-region: drag;
+}
+
+.window-controls {
+    display: flex;
+    gap: 9px;
+    -webkit-app-region: no-drag;
+}
+
+.window-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.close {
+    background: #ff5f57;
+}
+
+.minimize {
+    background: #febc2e;
+}
+
+.maximize {
+    background: #28c840;
+}
+
+.brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    -webkit-app-region: no-drag;
+}
+
+.brand-icon {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: var(--cyan);
+    color: #06111e;
+    box-shadow: 0 0 15px #22d3ee55;
+}
+
+.titlebar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 9px #22c55e99;
+}
+
+

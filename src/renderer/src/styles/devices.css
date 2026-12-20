@@ -1,0 +1,112 @@
+/* LEFT: DEVICE LIST */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #091321;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 13px;
+    color: var(--cyan);
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 10px;
+}
+
+.device-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow-y: auto;
+}
+
+.device-card {
+    padding: 11px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    background: #101d30;
+    border: 1px solid #1b3049;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.device-card:hover {
+    border-color: #16718b;
+    background: #12243a;
+}
+
+.device-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.purple {
+    color: #c4b5fd;
+    background: #35275e;
+}
+
+.green {
+    color: #86efac;
+    background: #164a39;
+}
+
+.orange {
+    color: #fdba74;
+    background: #57351e;
+}
+
+.device-info h3 {
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.device-info p {
+    color: var(--muted);
+    font-size: 9px;
+    margin-bottom: 4px;
+}
+
+.online-status {
+    color: var(--green);
+    font-size: 9px;
+}
+
+.connect-btn {
+    width: 100%;
+    padding: 7px;
+    border-radius: 5px;
+    background: #0e5267;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.connect-btn:hover {
+    background: #14647d;
+    box-shadow: 0 0 12px #22d3ee33;
+}
+
+.refresh-btn {
+    margin-top: auto;
+    padding: 10px 5px 0;
+    background: transparent;
+    color: var(--cyan);
+    font-size: 10px;
+}
+
+

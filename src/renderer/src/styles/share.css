@@ -1,0 +1,133 @@
+/* MIDDLE COLUMN */
+
+.middle-panel {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 13px;
+}
+
+.share-card {
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.section-heading h1 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.section-heading h2 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.section-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #103548;
+    color: var(--cyan);
+    font-size: 17px;
+}
+
+
+/* DROP ZONE */
+
+.drop-zone {
+    flex: 1;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border: 1px dashed #21627a;
+    border-radius: 10px;
+    background: #0b1929;
+    transition: 0.2s;
+}
+
+.drop-zone.dragging {
+    background: #103047;
+    border-color: var(--cyan);
+    box-shadow: inset 0 0 25px #22d3ee20;
+}
+
+.upload-icon {
+    font-size: 30px;
+    color: var(--cyan);
+}
+
+.drop-zone h3 {
+    font-size: 12px;
+}
+
+.drop-zone p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.or-text {
+    color: #61748b;
+    font-size: 9px;
+}
+
+.browse-btn {
+    padding: 9px 18px;
+    border-radius: 6px;
+    background: var(--cyan);
+    color: #04121c;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.browse-btn:hover {
+    box-shadow: 0 0 16px #22d3ee55;
+}
+
+.selected-files {
+    max-height: 75px;
+    overflow-y: auto;
+    margin-top: 8px;
+}
+
+.selected-file {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 9px;
+    margin-bottom: 5px;
+    background: #101f32;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 10px;
+    color: #b8c7d9;
+}
+
+.share-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #60758d;
+    font-size: 8px;
+    letter-spacing: 0.5px;
+}
+
+

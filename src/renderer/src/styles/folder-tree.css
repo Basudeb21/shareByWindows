@@ -1,0 +1,113 @@
+/* ======================================
+   REAL FILESYSTEM TREE
+====================================== */
+
+.folder-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-right: 3px;
+}
+
+.folder-node {
+    width: 100%;
+}
+
+.folder-tree-row {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    width: 100%;
+    border-radius: 6px;
+    gap: 3px;
+    transition: background 0.15s ease;
+}
+
+.folder-tree-row:hover {
+    background: #12283a;
+}
+
+.folder-tree-row.selected {
+    background: #103548;
+}
+
+.folder-expand {
+    width: 20px;
+    min-width: 20px;
+    height: 26px;
+    background: transparent;
+    color: #8293aa;
+    font-size: 17px;
+    border-radius: 4px;
+}
+
+.folder-expand:hover {
+    color: var(--cyan);
+    background: #1b344a;
+}
+
+.folder-expand:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.folder-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    height: 30px;
+    padding: 0 5px;
+    text-align: left;
+    background: transparent;
+    color: #a6b5c9;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.folder-select:hover {
+    color: var(--cyan);
+}
+
+.folder-tree-row.selected .folder-select {
+    color: var(--cyan);
+}
+
+.folder-tree-icon {
+    min-width: 16px;
+    color: var(--cyan);
+    font-size: 12px;
+}
+
+.folder-tree-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.folder-children {
+    display: flex;
+    flex-direction: column;
+}
+
+.folder-children[hidden] {
+    display: none;
+}
+
+.folder-loading,
+.folder-error {
+    padding: 15px 5px;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+.folder-error {
+    color: #f87171;
+}
+
