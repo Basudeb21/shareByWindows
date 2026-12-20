@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Device } from "../types";
+import type { Connection, Device } from "../types";
 import { api } from "../services/shareBy";
 
 interface DeviceState {
@@ -42,4 +42,30 @@ export function filterDevices(devices: Device[], search: string): Device[] {
       (device.name || "").toLowerCase().includes(query) ||
       (device.platform || "").toLowerCase().includes(query),
   );
+}
+
+/**
+ * Discovery (mDNS) can briefly lose a device that is still connected, e.g. when
+ * its record expires. A connected device must never vanish from the list, so
+ * connections that discovery does not currently report are added back.
+ */
+export function withConnectedDevices(
+  discovered: Device[],
+  connections: Record<string, Connection>,
+): Device[] {
+  const known = new Set(discovered.map((device) => device.id));
+
+  const connectedOnly: Device[] = Object.values(connections)
+    .filter((connection) => !known.has(connection.id))
+    .map((connection) => ({
+      id: connection.id,
+      name: connection.name,
+      platform: connection.platform,
+      deviceType: connection.platform === "android" || connection.platform === "ios" ? "Phone" : "Desktop",
+      ip: connection.ip,
+      port: connection.port ?? 0,
+      online: true,
+    }));
+
+  return [...discovered, ...connectedOnly];
 }

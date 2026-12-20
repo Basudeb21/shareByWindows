@@ -1,15 +1,19 @@
 import { RefreshCw, Search, SearchX } from "lucide-react";
 import { useMemo } from "react";
-import { filterDevices, useDeviceStore } from "../../stores/deviceStore";
+import { useConnectionStore } from "../../stores/connectionStore";
+import { filterDevices, useDeviceStore, withConnectedDevices } from "../../stores/deviceStore";
 import { EmptyState } from "../common/EmptyState";
 import { DeviceCard } from "./DeviceCard";
 
 export function DeviceList() {
-  const devices = useDeviceStore((state) => state.devices);
+  const discovered = useDeviceStore((state) => state.devices);
+  const connections = useConnectionStore((state) => state.connections);
   const search = useDeviceStore((state) => state.search);
   const refreshing = useDeviceStore((state) => state.refreshing);
   const setSearch = useDeviceStore((state) => state.setSearch);
   const refresh = useDeviceStore((state) => state.refresh);
+
+  const devices = useMemo(() => withConnectedDevices(discovered, connections), [discovered, connections]);
 
   const visible = useMemo(() => filterDevices(devices, search), [devices, search]);
 
